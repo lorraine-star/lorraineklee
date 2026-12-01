@@ -308,9 +308,20 @@ const POINTS = [
   const SUBSCRIBED_KEY = 'll:free-course-popup:subscribed';
   const DAY_MS = 24 * 60 * 60 * 1000;
 
-  // Active signup-flow pages where the popup must never appear. startsWith
-  // covers the funnel, its thank-you page, and any future sub-paths.
-  const DENY_PREFIXES = ['/from-invisible-to-influential', '/subscribe'];
+  // Pages where the popup must never appear. startsWith covers the funnel, its
+  // thank-you page, and any future sub-paths.
+  //
+  // /speaking and /contact are here for a different reason than the signup-flow
+  // pages: they are the booking path. A visitor reading a keynote page or
+  // filling in the contact form is further along than a newsletter signup, and
+  // a dialog over either one interrupts the more valuable action. '/speaking'
+  // covers all 9 keynote detail pages via the startsWith below.
+  const DENY_PREFIXES = [
+    '/from-invisible-to-influential',
+    '/subscribe',
+    '/speaking',
+    '/contact',
+  ];
 
   function readStorage(key: string): string | null {
     try {

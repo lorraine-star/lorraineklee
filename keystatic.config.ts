@@ -860,6 +860,17 @@ export default config({
               description:
                 'The descriptive line after the title, e.g. "A Leader\'s Guide to Managing Your Brand At Work".',
             }),
+            seo_title: fields.text({
+              label: 'SEO title (optional)',
+              description:
+                'Overrides the browser/search-result title for this keynote page. Written for what people search ("Executive presence keynote speaker") rather than the talk name. Leave blank to use "<Talk title> Keynote | Lorraine K. Lee".',
+            }),
+            seo_description: fields.text({
+              label: 'SEO meta description (optional)',
+              multiline: true,
+              description:
+                'Overrides the search-result snippet. Separate from the Intro line, which is on-page copy. Leave blank and the intro is used instead.',
+            }),
             faqs: fields.array(
               fields.object({
                 question: fields.text({ label: 'Question' }),
@@ -973,6 +984,17 @@ export default config({
             }),
             title: fields.text({ label: 'Title' }),
             subtitle: fields.text({ label: 'Subtitle (optional)' }),
+            seo_title: fields.text({
+              label: 'SEO title (optional)',
+              description:
+                'Overrides the browser/search-result title for this keynote page. Written for what people search ("Executive presence keynote speaker") rather than the talk name. Leave blank to use "<Talk title> Keynote | Lorraine K. Lee".',
+            }),
+            seo_description: fields.text({
+              label: 'SEO meta description (optional)',
+              multiline: true,
+              description:
+                'Overrides the search-result snippet. Separate from the Intro line, which is on-page copy. Leave blank and the intro is used instead.',
+            }),
             faqs: fields.array(
               fields.object({
                 question: fields.text({ label: 'Question' }),

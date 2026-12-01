@@ -57,7 +57,24 @@ const takeaways = (talk.takeaways ?? []).filter((t) => t && t.trim());
  * track stands in, which is what every page used before the split.
  */
 const intro = String(talk.intro ?? '').trim();
-const metaDescription = intro ? clampText(intro) : firstSentence(talk.description);
+
+/*
+ * Title and snippet are written for what people search ("executive presence
+ * keynote speaker"), which is not what the talk is called. They are separate
+ * fields from the intro so the on-page copy stays as authored -- changing the
+ * snippet must not rewrite what a visitor reads.
+ *
+ * Both fall back to the previous behaviour when blank, so a talk with no SEO
+ * fields set renders exactly as it did before.
+ */
+const seoTitle = String(talk.seo_title ?? '').trim();
+const seoDescription = String(talk.seo_description ?? '').trim();
+const pageTitle = seoTitle || `${heading} | Lorraine K. Lee`;
+const metaDescription = seoDescription
+	? clampText(seoDescription)
+	: intro
+		? clampText(intro)
+		: firstSentence(talk.description);
 
 /*
  * The talk track is written in paragraphs -- the YAML uses a folded block with
@@ -144,7 +161,7 @@ const faqSchema = faqs.length > 0 && {
 ---
 
 <SpeakingLayout
-	title={`${heading} | Lorraine K. Lee`}
+	title={pageTitle}
 	description={metaDescription}
 	activeId="speaking"
 	breadcrumbs={[{ name: 'Speaking', path: '/speaking' }]}

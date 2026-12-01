@@ -125,6 +125,45 @@ const whyPoints = why_section?.points ?? [];
 // Compact proof strip: pull real course/student reviews from the shared
 // testimonials collection (CLI-118); take at most two. No invented quotes.
 const proofQuotes = (await getTestimonials({ placement: 'courses' })).slice(0, 2);
+
+/*
+ * Course schema for the listing, as an ItemList of Course items -- the shape
+ * Google documents for a course-list page, rather than a single Course node
+ * describing a hub that isn't itself a course.
+ *
+ * Every field comes from the course entry: name, description and url are
+ * authored per course, and the provider is LinkedIn Learning for all of them
+ * (each url points at linkedin.com/learning). courseMode is "online" because
+ * that is what these are; nothing here asserts a duration or a price, since
+ * the duration field is blank on most entries and inventing one would be a
+ * fabricated rich-result claim.
+ */
+const siteOrigin = (Astro.site ?? new URL('https://lorraineklee.com')).origin;
+const courseListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'LinkedIn Learning courses by Lorraine K. Lee',
+  itemListElement: mapped.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Course',
+      name: c.title,
+      description: c.description,
+      url: courseExternalHref(c),
+      provider: {
+        '@type': 'Organization',
+        name: 'LinkedIn Learning',
+        sameAs: 'https://www.linkedin.com/learning/',
+      },
+      author: { '@type': 'Person', name: 'Lorraine K. Lee', url: `${siteOrigin}/about` },
+      hasCourseInstance: {
+        '@type': 'CourseInstance',
+        courseMode: 'online',
+      },
+    },
+  })),
+};
 ---
 
 <SpeakingLayout
@@ -132,6 +171,8 @@ const proofQuotes = (await getTestimonials({ placement: 'courses' })).slice(0, 2
 	description={page.seo_description || hero.lead}
 	activeId="courses"
 >
+	<script type="application/ld+json" set:html={JSON.stringify(courseListSchema)} />
+
 	<div class="courses-page">
 		{/* ---------- Hero (editorial) ---------- */}
 		<section class="courses-hero hero-editorial">

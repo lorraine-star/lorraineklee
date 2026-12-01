@@ -52,6 +52,22 @@ const projectId = import.meta.env.PUBLIC_CLARITY_PROJECT_ID ?? 'wdaa1y3eea';
       }
     }
 
+    /*
+     * Public helper, mirroring window.trackEvent in GoogleAnalytics.astro:
+     * fire a Clarity custom event, but only once Clarity is live. Safe to call
+     * at any time -- it is a no-op before consent, so an event raised by a
+     * visitor who declined is dropped rather than queued.
+     *
+     * clarity() itself queues calls made before the tag finishes loading, so
+     * the only gate that matters here is consent.
+     */
+    window.trackClarityEvent = function (name) {
+      if (!name) return;
+      if (typeof window.clarity === 'function') {
+        window.clarity('event', name);
+      }
+    };
+
     // Returning visitor who already accepted: start immediately, no reload.
     if (hasConsent()) {
       loadClarity();

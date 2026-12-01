@@ -8,7 +8,7 @@ import TalkClip from '../components/TalkClip.astro';
 import { reader } from '../lib/keystatic';
 import { getTestimonials, toCarouselCard, toColumnCard } from '../lib/testimonials';
 import { safeUrl, toEmbedUrl } from '../lib/url';
-import { talkSlug } from '../lib/talks';
+import { talkSlug, keynoteHeading, type Talk } from '../lib/talks';
 
 
 const speaking = await reader.singletons.speaking.read();
@@ -88,6 +88,30 @@ const clientLogos = past_clients ?? [];
 // Eyebrow on the branded talk card: "Keynote / Workshop" -> "Keynote · Workshop".
 const cardEyebrow = (format?: string | null) =>
   (format || 'Keynote').replace(/\s*\/\s*/g, ' · ');
+
+/*
+ * ItemList of the 9 keynote pages. This page is the hub for them, and without
+ * it a crawler has to infer the set from card markup; the list states the
+ * order and gives each one a URL and a name.
+ *
+ * Names use the same keynoteHeading() the detail pages use for their H1, so
+ * the list and the pages it points at cannot drift apart. Both talk arrays
+ * feed it, matching how getStaticPaths builds the pages themselves.
+ */
+const siteOrigin = (Astro.site ?? new URL('https://lorraineklee.com')).origin;
+const allTalks = [...(topics ?? []), ...(other_talks ?? [])].filter((t) => t?.title);
+const keynoteListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Keynotes and workshops by Lorraine K. Lee',
+  numberOfItems: allTalks.length,
+  itemListElement: allTalks.map((t, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: keynoteHeading(String(t.title ?? '')),
+    url: `${siteOrigin}/speaking/${talkSlug(t as Talk)}`,
+  })),
+};
 ---
 
 <SpeakingLayout
@@ -95,6 +119,7 @@ const cardEyebrow = (format?: string | null) =>
 	description={speaking.seo_description || hero.lead}
 	activeId="speaking"
 >
+	<script type="application/ld+json" set:html={JSON.stringify(keynoteListSchema)} />
 	
 
 	{/* ---------- Hero ---------- */}

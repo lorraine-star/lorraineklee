@@ -138,6 +138,12 @@ const links = (social_links ?? []).filter((s) => s.url);
 						if (typeof window.trackEvent === 'function') {
 							window.trackEvent('contact_submit', { form_id: formId });
 						}
+						/* Same event into Clarity, so a session recording can be filtered
+						   down to visitors who actually submitted. Consent-gated the same
+						   way -- see trackClarityEvent in ClarityAnalytics.astro. */
+						if (typeof window.trackClarityEvent === 'function') {
+							window.trackClarityEvent('contact_submit');
+						}
 					};
 				</script>
 				<script is:inline src="//embed.typeform.com/next/embed.js" async />

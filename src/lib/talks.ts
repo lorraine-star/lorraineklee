@@ -13,6 +13,10 @@ export interface Talk {
   subtitle?: string | null;
   /** Short selling line for the detail page and the search result. */
   intro?: string | null;
+  /** Search-targeted title, overriding '<title> Keynote | Lorraine K. Lee'. */
+  seo_title?: string | null;
+  /** Search-targeted snippet, overriding the intro as the meta description. */
+  seo_description?: string | null;
   format?: string | null;
   description?: string | null;
   takeaways?: readonly string[] | null;

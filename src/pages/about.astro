@@ -1,6 +1,7 @@
 ---
 import SpeakingLayout from '../layouts/SpeakingLayout.astro';
 import TrustAsSeenIn from '../components/TrustAsSeenIn.astro';
+import KeynoteLinks from '../components/KeynoteLinks.astro';
 import HomeTestimonialsCarousel from '../components/HomeTestimonialsCarousel';
 import { reader, renderMarkdoc } from '../lib/keystatic';
 import { getTestimonials, toCarouselCard } from '../lib/testimonials';
@@ -242,6 +243,8 @@ const hasStoryFacts = story_facts.length > 0;
 	</section>
 
 	{/* ---------- Final CTAs ---------- */}
+	<KeynoteLinks heading="Keynote topics" cream />
+
 	<section class="section">
 		<div class="grid12">
 			<div class="about-final reveal-stagger">
