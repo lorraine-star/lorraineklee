@@ -16,6 +16,9 @@ const bodyHtml = await renderMarkdoc(policy.body);
 	title={`Lorraine K. Lee | ${policy.title}`}
 	description={policy.description}
 	activeId="payment-policy"
+	{/* Linked only from checkout flows, not from the site nav; kept out of the
+	    sitemap (astro.config.mjs) and out of the index. */}
+	noindex
 >
 	<section class="page-hero legal-hero">
 		<div class="grid12">

@@ -28,10 +28,16 @@ const backUrl = safeUrl(labels?.detail_back_url, '/courses');
  */
 const lessons = (course.lessons ?? []).filter((l) => l?.title);
 const singleLesson = lessons.length === 1;
+
+// The LinkedIn Learning course names carry a marketing subtitle after a colon
+// ("Smarter AI Writing: Elevating Your Business Communication"), which pushes
+// the <title> past the ~60 characters a search result shows. The H1 keeps the
+// full registered name; only the tab/SERP title drops the subtitle.
+const titleStem = course.title.split(':')[0].trim();
 ---
 
 <SpeakingLayout
-	title={`${course.title} | Lorraine K. Lee`}
+	title={`${titleStem} | Lorraine K. Lee`}
 	description={course.description}
 	activeId="courses"
 >

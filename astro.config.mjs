@@ -163,6 +163,11 @@ export default defineConfig({
     filter: (page) =>
       !page.includes('/keystatic') &&
       !page.includes('/consulting') &&
+      // Book Resources is reached by the QR code in the book, and the Payment
+      // Policy from checkout; neither is meant to be crawled. Both also carry
+      // noindex, which is what removes them from the index.
+      !page.includes('/book-resources') &&
+      !page.includes('/payment-policy') &&
       !page.includes('/from-invisible-to-influential-thank-you'),
     
   })]

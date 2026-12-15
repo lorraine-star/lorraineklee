@@ -33,6 +33,9 @@ const kitFormId = (page.resources_section?.kit_form_id ?? '').trim();
 	title={page.seo_title || 'Grab your book resources | Lorraine K. Lee'}
 	description={page.seo_description}
 	activeId="book"
+	{/* Reached only by the QR code printed in the book, so it is kept out of
+	    the sitemap (astro.config.mjs) and out of the index. */}
+	noindex
 >
 	<section class="page-hero kit-hero">
 		<div class="grid12">
