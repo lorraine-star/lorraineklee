@@ -47,14 +47,20 @@ const spotifyEmbedUrl = spotifyId
 // no page to live on, even though "View more interviews" points here.
 const tlPage = await reader.singletons.thoughtLeadership.read();
 
-// The Media hub leads with the first few hand-picked appearances; this page is
-// the "see more", so it starts where that teaser stops and keeps the same CMS
-// order. Must match TEASER_COUNT in thought-leadership.astro.
-const HUB_TEASER_COUNT = 3;
-const hubOverflow = (tlPage?.appearances ?? []).slice(HUB_TEASER_COUNT);
+// Every hub appearance, not just the ones past the hub's teaser.
+//
+// This used to slice off the first three, on the reasoning that the Media hub
+// already showed them. That made the newest and strongest items the only ones
+// with no home here -- Lorraine guest-hosting Think Fast Talk Smart sat at
+// position 1 and so appeared nowhere on the page this nav link points at. A
+// visitor arriving straight at /interviews, or from a media kit, never saw it.
+//
+// A "see more" page repeating what its teaser showed is continuity; hiding the
+// best items is not. The dedupe below keeps anything listed twice to one card.
+const hubAppearances = tlPage?.appearances ?? [];
 
 const seen = new Set<string>();
-const guests = [...hubOverflow, ...(guest_appearances ?? [])]
+const guests = [...hubAppearances, ...(guest_appearances ?? [])]
 	.map((g) => {
 		const id = (g.youtube_id ?? '').trim();
 		const href = id ? watchUrl(id) : safeUrl(g.url);

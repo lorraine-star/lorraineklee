@@ -74,16 +74,15 @@ appearances:
     url: >-
       https://business.udemy.com/resources/leading-up-podcast/lorraine-k-lee-how-to-go-from-passed-over-to-promoted
     cta_label: Listen now
-  - date: October 2025
-    show: Her Workplace Unfiltered
-    title: >-
-      Building Influence and Visibility with Lorraine K. Lee, LinkedIn Top Voice
-      & Best-Selling Author
+  - date: May 2025
+    show: Think Fast Talk Smart
+    title: 'Own Your Brand: How to Communicate with Presence and Impact'
     description: >-
-      A conversation with Her Workplace CEO Marilynn Joyner on influence and
-      visibility.
+      You already have a brand. Lorraine and host Matt Abrahams get into her
+      EPIC framework and how to steer what people say about you when you're
+      not in the room.
     thumbnail_fit: cover
-    youtube_id: a4Xf12qLrLE
+    youtube_id: MbsUmSfdcrQ
     cta_label: Watch now
   - date: August 2025
     show: Career Contessa
@@ -106,15 +105,16 @@ appearances:
     thumbnail_fit: cover
     youtube_id: eHi9IkJ3TVA
     cta_label: Watch now
-  - date: May 2025
-    show: Think Fast Talk Smart
-    title: 'Own Your Brand: How to Communicate with Presence and Impact'
+  - date: October 2025
+    show: Her Workplace Unfiltered
+    title: >-
+      Building Influence and Visibility with Lorraine K. Lee, LinkedIn Top Voice
+      & Best-Selling Author
     description: >-
-      You already have a brand. Lorraine and host Matt Abrahams get into her
-      EPIC framework and how to steer what people say about you when you're
-      not in the room.
+      A conversation with Her Workplace CEO Marilynn Joyner on influence and
+      visibility.
     thumbnail_fit: cover
-    youtube_id: MbsUmSfdcrQ
+    youtube_id: a4Xf12qLrLE
     cta_label: Watch now
   - date: April 2025
     show: Level Up
