@@ -8,5 +8,5 @@ logo: "/images/featured-in/logos/readwrite.svg"
 image: null
 cta_label: ""
 priority: 10
-featured: true
+featured: false
 needs_review: false
