@@ -72,7 +72,7 @@ footer:
 
         - label: Newsletter
 
-          href: /subscribe/
+          href: /subscribe
 
     - heading: About
 
@@ -112,11 +112,11 @@ footer:
   
     - label: Terms and Conditions
     
-      href: /terms-privacy-legal/
+      href: /terms-privacy-legal
       
     - label: Privacy Policy
     
-      href: /privacy-policy/
+      href: /privacy-policy
       
     - label: Contact
     
@@ -180,7 +180,7 @@ nav:
           
         - label: Newsletter
         
-          href: /subscribe/
+          href: /subscribe
           
     - id: about
     
