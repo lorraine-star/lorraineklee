@@ -10,6 +10,11 @@ if (!terms) {
 }
 
 const bodyHtml = await renderMarkdoc(terms.body);
+
+// The copyright notice used to be the last line of the Markdoc body with the
+// year typed in, so it went stale every January. It is rendered here instead,
+// from the year the site is built.
+const copyrightYear = new Date().getFullYear();
 ---
 
 <SpeakingLayout
@@ -34,7 +39,13 @@ const bodyHtml = await renderMarkdoc(terms.body);
 
 	<section class="section section--cream legal-section">
 		<div class="grid12">
-			<article class="legal-body reveal" set:html={bodyHtml} />
+			<article class="legal-body reveal">
+				<Fragment set:html={bodyHtml} />
+				<p class="legal-copyright">
+					© {copyrightYear} Lorraine K. Lee / RISE Learning Solutions. All Rights
+					Reserved.
+				</p>
+			</article>
 		</div>
 	</section>
 	<div class="legal-toc-theme">
