@@ -320,6 +320,7 @@ authored_articles:
     cta_label: Read more
   - date: March 2025
     outlet: Business Insider
+    outlet_logo: /images/featured-in/logos/business-insider.svg
     title: >-
       I was blindsided by my tech layoff after a decade in the industry. These 3
       lessons helped me bounce back.
@@ -355,12 +356,6 @@ authored_articles:
     title: Why Your Virtual Presence Is More Important Than Ever
     url: >-
       https://www.entrepreneur.com/growth-strategies/why-your-virtual-presence-is-more-important-than-ever/465375
-    cta_label: Read more
-  - date: October 2023
-    outlet: The Latino Leadership Playbook
-    title: How to Become A Great Communicator
-    url: >-
-      https://www.amazon.com/Latino-Leadership-Playbook-Accelerate-Workplace/dp/1959989707
     cta_label: Read more
   - date: July 2022
     outlet: Entrepreneur
@@ -428,6 +423,7 @@ authored_articles:
     cta_label: Read more
   - date: May 2020
     outlet: Poynter
+    outlet_logo: /images/featured-in/logos/poynter.png
     title: 'Business Unusual: How to deal with micromanagers in a COVID-19 world'
     url: >-
       https://www.poynter.org/business-work/2020/how-to-deal-with-micromanagers-in-a-covid-19-world/

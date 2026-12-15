@@ -347,9 +347,17 @@ const articlesTeaser = articles.slice(0, TEASER_COUNT);
 								target="_blank"
 								rel="noopener noreferrer"
 							>
-								{/* Outlet only, no date -- see the note on the guest
-								    appearances above. */}
-								<span class="tl-link-outlet">{a.outlet}</span>
+								{/* Outlet logo where there is one, name otherwise -- the
+								    same rule the press cards above use. These cards used to
+								    print the name even when a logo was set, so Forbes, CNBC,
+								    Entrepreneur and Fast Company all rendered as text here
+								    while showing their mark everywhere else. No date, per
+								    the note on the guest appearances above. */}
+								{a.outlet_logo ? (
+									<img class="tl-link-logo" src={a.outlet_logo} alt={a.outlet} loading="lazy" />
+								) : (
+									a.outlet && <span class="tl-link-outlet">{a.outlet}</span>
+								)}
 								<h3>{a.title}</h3>
 								<span class="tl-link-cta">
 									{a.cta_label || 'Read more'}{' '}
