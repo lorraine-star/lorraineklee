@@ -4,7 +4,7 @@ appearance_type: Resource
 date: ""
 description: "E-book alongside thought leaders at Slack and Zapier."
 url: "https://prez.is/hybridebook"
-logo: null
+logo: "/images/featured-in/logos/prezi.png"
 image: null
 cta_label: ""
 priority: 500
