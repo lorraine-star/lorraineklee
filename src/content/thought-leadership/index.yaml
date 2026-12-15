@@ -141,9 +141,7 @@ press_section:
   eyebrow: As Seen In
   heading: Press &
   heading_accent: features
-  lead: >-
-    A selection of top outlets featuring Lorraine's expertise. See the full list
-    on the Featured In page.
+  lead: ''
   view_more_label: See all featured press
   view_more_url: /featured-in
 press_features:
