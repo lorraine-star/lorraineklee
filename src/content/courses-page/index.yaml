@@ -95,7 +95,9 @@ custom_courses:
     every deadline early, and I never once had to chase her for anything. When
     you're juggling a dozen courses at a time as a producer, that kind of
     reliability truly matters.
-  quote_highlight: "it's rare to get drafts that need so little from me"
+  quote_highlight:
+    - "it's rare to get drafts that need so little from me"
+    - "She is also one of the most organized instructors I've worked with."
   # Todd confirmed he is happy to be quoted publicly with his name, title
   # and employer, and for his photo to be used (Lorraine, Oct 2026).
   quote_image: "/images/courses/todd-howard.webp"

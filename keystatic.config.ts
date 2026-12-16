@@ -2372,10 +2372,15 @@ export default config({
               }
             ),
             quote: fields.text({ label: 'Testimonial quote', multiline: true }),
-            quote_highlight: fields.text({
-              label: 'Phrase to emphasise',
-              description: 'Copied exactly from the quote above.',
-            }),
+            quote_highlight: fields.array(
+              fields.text({ label: 'Phrase' }),
+              {
+                label: 'Phrases to emphasise',
+                description:
+                  'Each phrase gets a yellow marker swipe. Copy each one exactly from the quote above; anything that does not appear in the quote is ignored.',
+                itemLabel: (props) => props.value || 'Phrase',
+              }
+            ),
             quote_image: fields.text({ label: 'Quote author photo' }),
             quote_image_alt: fields.text({ label: 'Photo alt text' }),
             quote_author: fields.text({ label: 'Quote author' }),
