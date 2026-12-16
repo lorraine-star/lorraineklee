@@ -108,3 +108,20 @@ export function toEmbedUrl(
 
 	return safe;
 }
+
+/**
+ * Attributes that send a link to another site to a new tab.
+ *
+ * Spread onto an anchor whose href comes from a CTA field, so an editor
+ * swapping an internal path for an external one does not have to remember to
+ * change the markup too. Internal paths, anchors, mailto: and tel: get nothing.
+ */
+export function newTabAttrs(
+	href: string | null | undefined,
+	rel = 'noopener noreferrer',
+): { target?: string; rel?: string } {
+	const value = (href ?? '').trim();
+	if (!/^https?:\/\//i.test(value)) return {};
+	if (/^https?:\/\/(www\.)?lorraineklee\.com/i.test(value)) return {};
+	return { target: '_blank', rel };
+}

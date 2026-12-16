@@ -16,5 +16,25 @@ export async function renderMarkdoc(field: unknown): Promise<string> {
   }
   if (!value) return '';
   const input = value as Parameters<typeof Markdoc.transform>[0];
-  return Markdoc.renderers.html(Markdoc.transform(input));
+  return externalLinksToNewTab(
+    Markdoc.renderers.html(Markdoc.transform(input))
+  );
+}
+
+/**
+ * Sends links to other sites to a new tab.
+ *
+ * Markdoc emits a bare <a href>, so an Amazon or YouTube link written in body
+ * copy used to replace the page the reader was on. Links back to
+ * lorraineklee.com, and anchors, mailto: and tel:, are left alone, as is any
+ * anchor that already sets its own target.
+ */
+export function externalLinksToNewTab(html: string): string {
+  return html.replace(/<a\s[^>]*>/g, (tag) => {
+    if (/\starget=/.test(tag)) return tag;
+    const href = tag.match(/\shref="([^"]*)"/)?.[1] ?? '';
+    if (!/^https?:\/\//i.test(href)) return tag;
+    if (/^https?:\/\/(www\.)?lorraineklee\.com/i.test(href)) return tag;
+    return tag.replace(/>$/, ' target="_blank" rel="noopener noreferrer">');
+  });
 }

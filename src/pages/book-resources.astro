@@ -13,7 +13,7 @@ import '../styles/global.css';
 import SpeakingLayout from '../layouts/SpeakingLayout.astro';
 import FreeCourseForm from '../components/FreeCourseForm.astro';
 import { reader } from '../lib/keystatic';
-import { safeUrl, toEmbedUrl } from '../lib/url';
+import { newTabAttrs, safeUrl, toEmbedUrl } from '../lib/url';
 
 const page = await reader.singletons.bookResources.read();
 if (!page) {
@@ -79,7 +79,7 @@ const kitFormId = (page.resources_section?.kit_form_id ?? '').trim();
 							data-video-embed={videoEmbed}
 							data-video-title={page.video_section?.heading || 'A message from Lorraine'}
 						>
-							<a class="kit-video-poster" href={page.video_section?.youtube_url}>
+							<a class="kit-video-poster" href={page.video_section?.youtube_url} {...newTabAttrs(page.video_section?.youtube_url)}>
 								{page.video_section?.overlay_image && (
 									<img src={page.video_section.overlay_image} alt="" loading="lazy" />
 								)}

@@ -2695,6 +2695,13 @@ export default config({
               description:
                 'External link used when the appearance is not on YouTube (e.g. a LinkedIn event or post). Falls back to the YouTube link when a video ID is set.',
             }),
+            thumbnail: fields.image({
+              label: 'Thumbnail image (optional)',
+              description:
+                'Cover image for the card. Needed for audio-only appearances (e.g. a podcast with no video), which have no YouTube thumbnail to fall back on. Without one the card shows a gradient placeholder.',
+              directory: 'public/images/thought-leadership/appearances',
+              publicPath: '/images/thought-leadership/appearances/',
+            }),
             description: fields.text({
               label: 'Description (optional)',
               description: 'Optional one-liner shown under the title on the card.',

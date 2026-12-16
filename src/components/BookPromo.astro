@@ -12,6 +12,7 @@
  * Styling depends on the .book-promo rules in src/styles/v1/home.css.
  */
 import { reader } from '../lib/keystatic';
+import { newTabAttrs } from '../lib/url';
 
 const bp = await reader.singletons.bookPromo.read();
 
@@ -49,7 +50,7 @@ const coverAlt =
         <footer>{quoteAttribution}</footer>
       </blockquote>
       <div class="book-cta-row">
-        <a class="btn primary large" href={ctaUrl}>
+        <a class="btn primary large" href={ctaUrl} {...newTabAttrs(ctaUrl, 'sponsored noopener noreferrer')}>
           {ctaLabel} <span aria-hidden="true">&#8599;</span>
         </a>
       </div>
