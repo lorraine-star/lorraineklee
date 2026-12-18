@@ -91,6 +91,11 @@ function parseByline(src: string): BylinePart[] {
   return parts;
 }
 
+// The lead can carry a markdown link too; the plain-text version feeds the
+// page description so no link syntax leaks into search results.
+const leadParts = lead ? parseByline(lead) : [];
+const leadPlain = leadParts.map((part) => part.text).join('');
+
 const bylineText = byline?.trim() ?? '';
 const bylineParts = bylineText ? parseByline(bylineText) : [];
 const hasByline = bylineParts.length > 0;
@@ -125,7 +130,7 @@ const markQuote = (quote: string, highlight?: string | null): string => {
 
 <SpeakingLayout
   title={page.seo_title || "Subscribe | Lorraine K. Lee"}
-  description={page.seo_description || lead}
+  description={page.seo_description || leadPlain}
   activeId="learn"
 >
   <section class="section section--tight">
@@ -138,7 +143,15 @@ const markQuote = (quote: string, highlight?: string | null): string => {
             <span class="eyebrow" style="color: var(--ink-500);">{eyebrow}</span>
           </div>
           <h1>{headline} <em>{headline_accent}</em></h1>
-          <p class="sub-lead">{lead}</p>
+          <p class="sub-lead">
+            {leadParts.map((part) =>
+              part.kind === 'link' ? (
+                <a href={part.href}>{part.text}</a>
+              ) : (
+                part.text
+              )
+            )}
+          </p>
           {intro && <p class="sub-intro">{intro}</p>}
 
           {
@@ -453,6 +466,11 @@ const markQuote = (quote: string, highlight?: string | null): string => {
     line-height: 1.6;
     color: var(--ink-500);
     max-width: 56ch;
+  }
+  .sub-lead a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
   .sub-byline a {
     color: var(--ink-900);
