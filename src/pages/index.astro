@@ -54,16 +54,9 @@ const showBanner = banner?.enabled !== false;
 
 // Hero proof stats (500k+, #1). Editable via the home singleton; fall back to
 // the original copy when unset.
-// The three links under the hero button. Destinations match the main
-// navigation and footer: Speaking, Free Course, and The Book.
-const heroLinks = (hero_links && hero_links.length
-  ? hero_links
-  : [
-      { label: 'Speaking topics', url: '/speaking' },
-      { label: 'Free course', url: '/from-invisible-to-influential' },
-      { label: 'Get the book', url: '/book' },
-    ]
-).filter((link) => link?.label && link?.url);
+// Optional links under the hero button. Left empty, nothing is shown (the
+// main navigation already covers Speaking, the course, and the book).
+const heroLinks = (hero_links ?? []).filter((link) => link?.label && link?.url);
 
 const heroMeta =
   hero?.meta && hero.meta.length
@@ -148,9 +141,13 @@ const courseHref =
                 {primary_cta?.label ?? 'Book me to speak'}
               </a>
             </div>
-            <div class="hero-links">
-              {heroLinks.map((link) => <a href={link.url}>{link.label}</a>)}
-            </div>
+            {
+              heroLinks.length > 0 && (
+                <div class="hero-links">
+                  {heroLinks.map((link) => <a href={link.url}>{link.label}</a>)}
+                </div>
+              )
+            }
             <div class="hero-meta">
               {
                 heroMeta.map((stat, i) => (

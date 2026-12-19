@@ -7,9 +7,10 @@ hero:
   headline_accent: unforgettable
   headline_tail: presence
   subheadline: >-
-    Your next generation of leaders needs more than expertise. My firm helps
-    teams communicate confidently with senior leadership, build trust, and lead
-    with presence in the moments that matter.
+    Your next generation of leaders needs more than expertise. As AI shifts more
+    communication away from live conversation, trust gets harder to earn. My
+    firm helps teams communicate confidently with senior leadership and lead
+    with presence, so their ideas get buy-in and decisions move faster.
   image: /images/home/hero/image.webp
   image_alt: Lorraine K. Lee, keynote speaker
   meta:
@@ -17,10 +18,12 @@ hero:
       label: |-
         students taught
         on LinkedIn Learning
+      url: 'https://www.lorraineklee.com/linkedinlearning'
     - value: '#1'
       label: |-
         Amazon bestseller
         Unforgettable Presence®
+      url: 'https://amzn.to/3Hdv79r'
     - value: '#7'
       label: |-
         Global Communication
@@ -35,13 +38,7 @@ hero:
 primary_cta:
   label: Book me to speak
   url: /contact
-hero_links:
-  - label: Speaking topics
-    url: /speaking
-  - label: Free course
-    url: /from-invisible-to-influential
-  - label: Get the book
-    url: /book
+hero_links: []
 four_ways:
   eyebrow: ''
   heading: Three ways we can
