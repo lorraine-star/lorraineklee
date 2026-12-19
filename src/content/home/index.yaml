@@ -1,15 +1,15 @@
 seo_title: Lorraine K. Lee | Executive Presence Keynote Speaker
 seo_description: >-
-  Executive presence and communication training for managers and high-potentials. Keynote speaker and bestselling author, trusted by Google, LinkedIn, and Cisco.
+  Executive communication and presence training that helps teams communicate confidently, build trust, and lead with presence. Trusted by Google, LinkedIn, and Cisco.
 hero:
   eyebrow: Keynote speaker · Bestselling Author · Instructor
   headline: Helping leaders build an
   headline_accent: unforgettable
   headline_tail: presence
   subheadline: >-
-    Your next generation of leaders needs more than expertise. They need the
-    communication and presence skills to build trust, gain buy-in, and make
-    faster decisions.
+    Your next generation of leaders needs more than expertise. My firm helps
+    teams communicate confidently with senior leadership, build trust, and lead
+    with presence in the moments that matter.
   image: /images/home/hero/image.webp
   image_alt: Lorraine K. Lee, keynote speaker
   meta:
@@ -50,8 +50,9 @@ four_ways:
     audience: For event organizers
     heading: Speaking
     blurb: >-
-      Keynotes and fireside chats that drive action. 100% of attendees learn
-      something new, 98% say they'll take action.
+      Keynotes and fireside chats that help teams communicate confidently,
+      build trust, and lead with presence. 100% of attendees learn something
+      new, 98% say they'll take action.
   column_3:
     audience: For individuals & companies
     heading: Courses
@@ -63,8 +64,9 @@ four_ways:
     audience: For L&D teams
     heading: Team training
     blurb: >-
-      Team training that turns strong contributors into standout leaders. We've
-      trained teams at Amazon, Google, Cisco, LinkedIn, and 1Password.
+      Team training that helps your people speak to what leaders care about and
+      show up well in live moments. We've trained teams at Amazon, Google,
+      Cisco, LinkedIn, and 1Password.
 banner:
   enabled: true
   prefix: From
